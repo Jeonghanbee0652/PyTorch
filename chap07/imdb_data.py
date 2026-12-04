@@ -12,7 +12,6 @@ URL = 'https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz'
 TAR = '../../080289/chap07/data/aclImdb_v1.tar.gz'
 
 def tokenize(text):
-    # 책 7.2.1의 전처리(소문자, <br 제거, 구두점 제거)를 함께 수행
     text = text.lower().replace("<br", " ")
     toks = [''.join(c for c in w if c not in string.punctuation) for w in text.split()]
     return [t for t in toks if t]
@@ -86,7 +85,7 @@ class BucketIterator:
             seqs = [(q + [pad] * L)[:L] for q in seqs]
             text = torch.tensor(seqs, dtype=torch.long)
             if not self.T.batch_first:
-                text = text.t().contiguous()          # (단어 수, 배치)
+                text = text.t().contiguous()
             label = torch.tensor([self.L.vocab.stoi[ex.label] for ex in exs], dtype=torch.long)
             yield SimpleNamespace(text=text.to(self.device), label=label.to(self.device))
     @classmethod
